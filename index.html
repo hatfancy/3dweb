@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Perfect Pairing — Steak & Fresh Orange Juice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-follower" id="customCursorFollower"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader-content">
+      <div class="loader-crest">
+        <span class="crest-leaf">🍊</span>
+        <span class="crest-divider">✦</span>
+        <span class="crest-meat">🥩</span>
+      </div>
+      <div class="loader-brand">THE PERFECT PAIRING</div>
+      <div class="loader-status" id="loadingStatus">PREPARING YOUR EXPERIENCE...</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loadingBar"></div>
+      </div>
+      <div class="loader-sub">Curating Culinary 3D Atmosphere</div>
+    </div>
+  </div>
+
+  <!-- Persistent 3D Canvas Background -->
+  <canvas id="webgl"></canvas>
+
+  <!-- Interactive 3D Hotspot Overlays (Placed via Screen Coordinates in JS) -->
+  <div class="hotspots-container" id="hotspotsContainer">
+    <div class="hotspot" id="hotspotSteak" data-target="steakModal">
+      <div class="hotspot-pulse"></div>
+      <div class="hotspot-tag">
+        <span class="dot"></span>
+        <span class="label">Prime Ribeye Cut</span>
+      </div>
+    </div>
+    <div class="hotspot" id="hotspotJuice" data-target="juiceModal">
+      <div class="hotspot-pulse"></div>
+      <div class="hotspot-tag">
+        <span class="dot"></span>
+        <span class="label">Valencia Cold Pressed</span>
+      </div>
+    </div>
+    <div class="hotspot" id="hotspotOrange" data-target="orangeModal">
+      <div class="hotspot-pulse"></div>
+      <div class="hotspot-tag">
+        <span class="dot"></span>
+        <span class="label">Sun-Ripened Citrus</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hotspot Info Modals / Popovers -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="info-card" id="infoCard">
+      <button class="close-card-btn" id="closeCardBtn" aria-label="Close information">&times;</button>
+      <div class="card-eyebrow" id="cardEyebrow">CULINARY ANALYSIS</div>
+      <h3 class="card-title" id="cardTitle">Prime Ribeye Cut</h3>
+      <div class="card-badges" id="cardBadges"></div>
+      <p class="card-body" id="cardBody">Detailed nutritional analysis...</p>
+      <div class="card-stats-grid" id="cardStats"></div>
+      <div class="card-footer-note">Source: USDA FoodData Central & NHS Nutritional Reference</div>
+    </div>
+  </div>
+
+  <!-- Persistent Top Navigation -->
+  <header class="site-header">
+    <div class="header-logo">
+      <span class="logo-text">THE PERFECT PAIRING</span>
+      <span class="logo-sub">EST. GASTRONOMY</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#hero" class="nav-link active">Experience</a>
+      <a href="#citrus" class="nav-link">The Citrus</a>
+      <a href="#steak" class="nav-link">The Cut</a>
+      <a href="#pairing" class="nav-link">Harmony</a>
+      <a href="#breakdown" class="nav-link">Deconstruction</a>
+    </nav>
+    <div class="header-actions">
+      <button class="sound-toggle-btn" id="soundToggle" aria-label="Toggle Sound Atmosphere">
+        <span class="sound-icon">♪</span>
+        <span class="sound-label">ATMOSPHERE</span>
+      </button>
+      <a href="#pairing" class="cta-pill">EXPLORE</a>
+    </div>
+  </header>
+
+  <!-- Top-Left Editorial Badge matching reference image "CLICK TO ENTER!" -->
+  <div class="hero-top-left-circle" id="heroTopLeftCircle">
+    <div class="inner-circle-btn">
+      <span>CLICK TO<br>ENTER!</span>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-line" id="scrollProgress"></div>
+  <div class="scroll-counter-pill" id="scrollCounter">01 / 06</div>
+
+  <!-- Main Scrollable Story Content -->
+  <main class="story-wrapper">
+
+    <!-- 1. HERO SECTION -->
+    <section class="section section-hero" id="hero">
+      <!-- Minimal Central Editorial Title exactly like reference image -->
+      <div class="hero-center-brand reveal-item" id="heroCenterBrand">
+        <span class="center-brand-text">THE PERFECT PAIRING &reg; CULINARY ARCHITECTURE</span>
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow-pill reveal-item">
+          <span class="pip"></span>
+          <span>THE ART OF A GOOD MEAL</span>
+        </div>
+        <h1 class="hero-headline reveal-item">
+          <span class="line">A BOLD CUT.</span>
+          <span class="line accent-serif">A BRIGHT POUR.</span>
+        </h1>
+        <p class="hero-desc reveal-item">
+          Discover the perfect meeting of rich, beautifully seared steak and refreshing, vibrant orange juice —
+          suspended in cinematic space.
+        </p>
+        <div class="hero-cta-group reveal-item">
+          <a href="#citrus" class="btn-primary">
+            <span>EXPLORE THE EXPERIENCE</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <button class="btn-secondary" id="interactiveInspectBtn">
+            <span>360° INTERACTIVE VIEW</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-scroll-discover">
+        <div class="scroll-circle">
+          <svg viewBox="0 0 100 100">
+            <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+            <text>
+              <textPath href="#circlePath" class="circle-text">SCROLL TO DISCOVER • THE PERFECT PAIRING • </textPath>
+            </text>
+          </svg>
+          <div class="circle-arrow">↓</div>
+        </div>
+      </div>
+
+      <div class="hero-micro-notes">
+        <div class="micro-note">
+          <span class="note-val">54°C</span>
+          <span class="note-lbl">MEDIUM RARE CORE</span>
+        </div>
+        <div class="micro-note">
+          <span class="note-val">100%</span>
+          <span class="note-lbl">COLD PRESSED CITRUS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION TWO: THE ORANGE JUICE -->
+    <section class="section section-citrus" id="citrus">
+      <div class="split-editorial">
+        <div class="editorial-col left-col">
+          <div class="section-tag-mini">
+            <span class="tag-num">01</span>
+            <span class="tag-title">THE CITRUS ESSENCE</span>
+          </div>
+          <h2 class="editorial-title">
+            FRESHNESS IN<br><span class="accent-orange">EVERY DROP.</span>
+          </h2>
+          <p class="editorial-lead">
+            Bright, refreshing and naturally full of flavour. Orange juice brings a vibrant citrus contrast to the rich,
+            savoury character of a perfectly cooked steak.
+          </p>
+          <div class="citrus-badge-pill">
+            <span class="sparkle">✦</span>
+            <span>THE POWER OF CITRUS</span>
+          </div>
+        </div>
+
+        <div class="editorial-col right-col cards-stack">
+          <!-- FACT 01 -->
+          <div class="fact-card" data-fact="1">
+            <div class="card-num-ribbon">FACT 01</div>
+            <h3 class="fact-heading">VITAMIN C</h3>
+            <p class="fact-text">
+              Orange juice is celebrated globally for its high vitamin C (ascorbic acid) content. Vitamin C supports
+              normal immune function, collagen formation, and contributes to the protection of cells from oxidative
+              stress.
+            </p>
+            <div class="fact-metric">
+              <span class="val">~82mg</span>
+              <span class="sub">per standard 200ml glass</span>
+            </div>
+          </div>
+
+          <!-- FACT 02 -->
+          <div class="fact-card" data-fact="2">
+            <div class="card-num-ribbon">FACT 02</div>
+            <h3 class="fact-heading">NATURAL NUTRIENTS</h3>
+            <p class="fact-text">
+              100% pure orange juice delivers crucial micronutrients including potassium, folate (vitamin B9), and
+              thiamine, harmoniously suspended with naturally occurring fruit sugars for gentle natural hydration.
+            </p>
+            <div class="fact-metric">
+              <span class="val">~350mg</span>
+              <span class="sub">essential potassium</span>
+            </div>
+          </div>
+
+          <!-- FACT 03 -->
+          <div class="fact-card" data-fact="3">
+            <div class="card-num-ribbon">FACT 03</div>
+            <h3 class="fact-heading">FRUIT &amp; FIBRE</h3>
+            <p class="fact-text">
+              Whole oranges contain significantly higher dietary fibre (pectin) within their pulp and membranes compared
+              to strained juice. Both offer wholesome refreshment, with whole fruit modulating sugar absorption and
+              juice providing instant vivid refreshment.
+            </p>
+            <div class="fact-metric">
+              <span class="val">3.0g vs 0.5g</span>
+              <span class="sub">whole orange fibre vs strained</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION THREE: THE PERFECT STEAK -->
+    <section class="section section-steak" id="steak">
+      <div class="steak-editorial-header">
+        <div class="section-tag-mini center">
+          <span class="tag-num">02</span>
+          <span class="tag-title">THE ARTISAN SEAR</span>
+        </div>
+        <h2 class="editorial-title center">
+          THE BEAUTY OF A<br><span class="accent-brown">PERFECT CUT.</span>
+        </h2>
+        <p class="editorial-lead center max-lead">
+          Rich in flavour, beautifully textured, and packed with essential micronutrients, steak has rightfully earned
+          its place as an undisputed culinary centrepiece.
+        </p>
+      </div>
+
+      <!-- Animated nutrient labels surrounding the 3D steak viewport -->
+      <div class="nutrient-tags-canvas-overlay">
+        <div class="orbital-tag tag-protein" id="tagProtein">
+          <div class="orbital-pin"></div>
+          <div class="orbital-box">
+            <span class="kicker">MACRONUTRIENT</span>
+            <strong>PROTEIN</strong>
+            <span class="desc">Complete Essential Amino Acids</span>
+          </div>
+        </div>
+
+        <div class="orbital-tag tag-iron" id="tagIron">
+          <div class="orbital-pin"></div>
+          <div class="orbital-box">
+            <span class="kicker">BIOAVAILABLE</span>
+            <strong>HAEM IRON</strong>
+            <span class="desc">Oxygen Transport Vitality</span>
+          </div>
+        </div>
+
+        <div class="orbital-tag tag-b12" id="tagB12">
+          <div class="orbital-pin"></div>
+          <div class="orbital-box">
+            <span class="kicker">METABOLISM</span>
+            <strong>VITAMIN B12</strong>
+            <span class="desc">Nervous System & Red Blood Cells</span>
+          </div>
+        </div>
+
+        <div class="orbital-tag tag-zinc" id="tagZinc">
+          <div class="orbital-pin"></div>
+          <div class="orbital-box">
+            <span class="kicker">IMMUNITY</span>
+            <strong>ZINC</strong>
+            <span class="desc">Cell Division & Tissue Health</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Animated Food Facts Grid -->
+      <div class="steak-facts-grid">
+        <div class="steak-fact-card">
+          <div class="s-card-top">
+            <span class="s-num">01</span>
+            <span class="s-icon">⚡</span>
+          </div>
+          <h4>HIGH-QUALITY PROTEIN</h4>
+          <p>Beef provides complete protein, delivering all nine essential amino acids required for muscle synthesis,
+            structural repair, and hormonal equilibrium.</p>
+        </div>
+
+        <div class="steak-fact-card">
+          <div class="s-card-top">
+            <span class="s-num">02</span>
+            <span class="s-icon">🩸</span>
+          </div>
+          <h4>IRON</h4>
+          <p>Contains highly bioavailable haem iron, which is absorbed far more effectively than non-haem plant iron,
+            directly contributing to normal oxygen transport.</p>
+        </div>
+
+        <div class="steak-fact-card">
+          <div class="s-card-top">
+            <span class="s-num">03</span>
+            <span class="s-icon">🧠</span>
+          </div>
+          <h4>VITAMIN B12</h4>
+          <p>Essential cobalamin that powers cellular energy metabolism, optimal nervous system transmission, and
+            healthy red blood cell formation.</p>
+        </div>
+
+        <div class="steak-fact-card">
+          <div class="s-card-top">
+            <span class="s-num">04</span>
+            <span class="s-icon">🛡️</span>
+          </div>
+          <h4>ZINC</h4>
+          <p>An elemental trace mineral vital for robust immune defense, wound healing, protein synthesis, and enzymatic
+            reactions throughout the human body.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION FOUR: THE PERFECT PAIRING -->
+    <section class="section section-pairing" id="pairing">
+      <div class="pairing-container">
+        <div class="section-tag-mini center">
+          <span class="tag-num">03</span>
+          <span class="tag-title">THE GASTRONOMIC SYMPHONY</span>
+        </div>
+        <h2 class="editorial-title center pairing-headline">
+          A PAIRING WORTH<br><span class="accent-orange-gold">SAVOURING.</span>
+        </h2>
+        <p class="editorial-lead center max-lead">
+          The deep, savoury richness of steak meets the bright acidity and freshness of orange. Two distinct culinary
+          expressions, united in one beautifully balanced dining experience.
+        </p>
+
+        <div class="pairing-triad">
+          <div class="triad-col">
+            <div class="triad-num">I</div>
+            <h3>RICHNESS</h3>
+            <p>A beautifully seared steak delivers deep, savoury flavour, complex Maillard crust notes, and a
+              satisfying, tender mouthfeel that anchors the palate.</p>
+            <div class="triad-sub">Umami &bull; Caramelised Crust &bull; Succulence</div>
+          </div>
+
+          <div class="triad-divider"></div>
+
+          <div class="triad-col">
+            <div class="triad-num">II</div>
+            <h3>BRIGHTNESS</h3>
+            <p>Freshly poured orange juice introduces crisp citric acidity and uplifting aromatic zest that cleanly
+              contrasts and cuts through the intense richness of the beef.</p>
+            <div class="triad-sub">Citric Zing &bull; Crisp Aromatic &bull; Pure Palate Cleanse</div>
+          </div>
+
+          <div class="triad-divider"></div>
+
+          <div class="triad-col">
+            <div class="triad-num">III</div>
+            <h3>BALANCE</h3>
+            <p>A harmonious dance of contrasting textures and tastes: savoury warmth balanced by chilled vibrant
+              sweetness. A memorable, modern culinary celebration.</p>
+            <div class="triad-sub">Sensory Equilibrium &bull; Modern Contrast</div>
+          </div>
+        </div>
+
+        <div class="culinary-disclaimer-note">
+          <span class="info-mark">ℹ</span>
+          <span>This pairing is celebrated as an exceptional culinary and sensory experience. Nutritional benefits of
+            each element operate naturally within a balanced whole-food diet.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION FIVE: THE MEAL, BROKEN DOWN -->
+    <section class="section section-breakdown" id="breakdown">
+      <div class="breakdown-header">
+        <div class="section-tag-mini center">
+          <span class="tag-num">04</span>
+          <span class="tag-title">NUTRITIONAL DECONSTRUCTION</span>
+        </div>
+        <h2 class="editorial-title center">
+          THE MEAL,<br><span class="accent-sage">BROKEN DOWN.</span>
+        </h2>
+        <p class="editorial-lead center max-lead">
+          Hover or tap on any element floating in the 3D viewport above to inspect verified nutritional composition,
+          verified against USDA FoodData Central and NHS dietary guidelines.
+        </p>
+      </div>
+
+      <!-- Interactive Element Selector Pills -->
+      <div class="interactive-switchers">
+        <button class="switcher-pill active" data-target="steak">
+          🥩 GRILLED SIRLOIN / RIBEYE (200g)
+        </button>
+        <button class="switcher-pill" data-target="juice">
+          🍊 FRESH ORANGE JUICE (200ml)
+        </button>
+        <button class="switcher-pill" data-target="orange">
+          🌿 WHOLE ORANGE &amp; HERBS (130g)
+        </button>
+      </div>
+
+      <!-- Detailed Breakdown Cards -->
+      <div class="breakdown-content-deck">
+        <!-- STEAK CARD -->
+        <div class="breakdown-sheet active" id="sheetSteak">
+          <div class="sheet-header">
+            <div>
+              <span class="sheet-kicker">CUT PROFILE</span>
+              <h3>Seared Beef Sirloin Steak (Cooked, Lean &amp; Fat)</h3>
+              <p class="sheet-portion">Standard Serving: <strong>200g cooked</strong> (Approx. 7 oz)</p>
+            </div>
+            <div class="sheet-cals">
+              <span class="cal-val">~480</span>
+              <span class="cal-unit">kcal</span>
+            </div>
+          </div>
+
+          <div class="macro-bars">
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Protein</span>
+                <strong>54 g</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill protein-fill" style="width: 90%;"></div>
+              </div>
+              <span class="macro-desc">108% Adult Daily Reference Intake</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Haem Iron</span>
+                <strong>4.8 mg</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill iron-fill" style="width: 55%;"></div>
+              </div>
+              <span class="macro-desc">High bioavailability iron carrier</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Zinc</span>
+                <strong>9.2 mg</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill zinc-fill" style="width: 85%;"></div>
+              </div>
+              <span class="macro-desc">92% daily zinc requirement</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Vitamin B12</span>
+                <strong>5.6 µg</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill b12-fill" style="width: 98%;"></div>
+              </div>
+              <span class="macro-desc">230% NRV for cellular metabolism</span>
+            </div>
+          </div>
+          <div class="sheet-provenance">
+            Data sourced: USDA FoodData Central (FDC ID: 170208) &amp; NHS Dietary Guidelines. Values vary depending on
+            cut grade, trimming, and preparation.
+          </div>
+        </div>
+
+        <!-- JUICE CARD -->
+        <div class="breakdown-sheet" id="sheetJuice">
+          <div class="sheet-header">
+            <div>
+              <span class="sheet-kicker">BEVERAGE PROFILE</span>
+              <h3>100% Freshly Squeezed Orange Juice</h3>
+              <p class="sheet-portion">Standard Serving: <strong>200 ml</strong> (Single Glass)</p>
+            </div>
+            <div class="sheet-cals">
+              <span class="cal-val">~90</span>
+              <span class="cal-unit">kcal</span>
+            </div>
+          </div>
+
+          <div class="macro-bars">
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Vitamin C</span>
+                <strong>84 mg</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill vitc-fill" style="width: 95%;"></div>
+              </div>
+              <span class="macro-desc">105% Adult Daily Reference Intake</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Potassium</span>
+                <strong>380 mg</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill potas-fill" style="width: 48%;"></div>
+              </div>
+              <span class="macro-desc">Electrolyte balance & muscle tone</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Folate (B9)</span>
+                <strong>42 µg</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill folate-fill" style="width: 32%;"></div>
+              </div>
+              <span class="macro-desc">DNA synthesis and cellular renewal</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Fruit Sugars</span>
+                <strong>18 g</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill sugar-fill" style="width: 40%;"></div>
+              </div>
+              <span class="macro-desc">Naturally occurring fructose & glucose</span>
+            </div>
+          </div>
+          <div class="sheet-provenance">
+            Data sourced: USDA FoodData Central (FDC ID: 169098). Naturally variable based on orange variety, season,
+            and pulp level.
+          </div>
+        </div>
+
+        <!-- WHOLE ORANGE & HERBS CARD -->
+        <div class="breakdown-sheet" id="sheetOrange">
+          <div class="sheet-header">
+            <div>
+              <span class="sheet-kicker">CITRUS &amp; BOTANICAL</span>
+              <h3>Fresh Whole Navel Orange &amp; Rosemary</h3>
+              <p class="sheet-portion">Standard Serving: <strong>1 medium fruit (131g)</strong></p>
+            </div>
+            <div class="sheet-cals">
+              <span class="cal-val">~62</span>
+              <span class="cal-unit">kcal</span>
+            </div>
+          </div>
+
+          <div class="macro-bars">
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Dietary Fibre</span>
+                <strong>3.1 g</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fibre-fill" style="width: 65%;"></div>
+              </div>
+              <span class="macro-desc">Pectin matrix that aids digestion</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Bioflavonoids</span>
+                <strong>Hesperidin &amp; Naringenin</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill citrus-fill" style="width: 78%;"></div>
+              </div>
+              <span class="macro-desc">Powerful citrus polyphenol antioxidants</span>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">
+                <span>Fresh Rosemary</span>
+                <strong>Rosmarinic Acid &amp; Terpenes</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill herb-fill" style="width: 80%;"></div>
+              </div>
+              <span class="macro-desc">Aromatic pine & pepper culinary notes</span>
+            </div>
+          </div>
+          <div class="sheet-provenance">
+            Nutritional values based on raw unpeeled edible portion (USDA #169097).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL SECTION: THE LAST BITE -->
+    <section class="section section-final" id="final">
+      <div class="final-content">
+        <div class="final-eyebrow">THE CULINARY CONCLUSION</div>
+        <h2 class="final-headline">
+          GOOD FOOD.<br>
+          GREAT FLAVOUR.<br>
+          <span class="accent-orange-gold">PERFECTLY PAIRED.</span>
+        </h2>
+        <p class="final-sub">
+          A closer look at the ingredients, flavours and craftsmanship that transform simple nourishment into a sensory
+          memory worth savouring.
+        </p>
+
+        <div class="final-cta-cluster">
+          <button class="btn-primary" id="finalDiscoverBtn">
+            <span>DISCOVER THE PAIRING</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button class="btn-ghost" id="replayJourneyBtn">
+            <span>REPLAY THE JOURNEY ↑</span>
+          </button>
+        </div>
+
+        <div class="final-signatures">
+          <div class="sig-item">
+            <span class="sig-title">SAVOURY &bull; CITRIC</span>
+            <span class="sig-desc">Harmonised Flavour Arc</span>
+          </div>
+          <div class="sig-item">
+            <span class="sig-title">CULINARY LUXURY</span>
+            <span class="sig-desc">Modern Editorial Direction</span>
+          </div>
+          <div class="sig-item">
+            <span class="sig-title">HIGH INTEGRITY</span>
+            <span class="sig-desc">Verified Nutritional Data</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <span class="footer-title">THE PERFECT PAIRING</span>
+          <span class="footer-copy">&copy; 2026 The Perfect Pairing Editorial. Designed with Three.js &amp; GSAP.</span>
+        </div>
+        <div class="footer-center">
+          <span class="badge-tag">USDA FOODDATA &bull; NHS GUIDANCE</span>
+        </div>
+        <div class="footer-right">
+          <a href="#hero" class="back-to-top">TOP ↑</a>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
