@@ -24,7 +24,6 @@ class Experience {
     this.initThree();
     this.setupLighting();
     this.loadAssets();
-    this.initScrollAnimations();
     this.initUI();
     this.initAudioAtmosphere();
 
@@ -115,6 +114,8 @@ class Experience {
         this.assets = assets;
         this.scene.add(assets.assetsGroup);
 
+        this.initScrollAnimations();
+
         loadingBar.style.width = '100%';
         loadingStatus.innerText = 'EXPERIENCE PREPARED.';
 
@@ -147,42 +148,47 @@ class Experience {
     });
 
     if (this.assets) {
-      // 3D STEAK: Emerges and rises upwards from below into view
+      // 3D STEAK: Emerges and rises cleanly to its plate position on the left
       gsap.from(this.assets.steakGroup.position, {
-        y: -6.0,
-        z: -2.0,
-        duration: 2.5,
+        y: -4.0,
+        z: -1.0,
+        duration: 2.2,
         ease: 'power3.out'
       });
       gsap.from(this.assets.steakGroup.rotation, {
-        x: 1.8,
-        y: -1.4,
-        z: 0.8,
-        duration: 2.8,
+        x: 0.8,
+        y: -0.6,
+        duration: 2.4,
         ease: 'power2.out'
       });
 
-      // 3D DRINK / JUICE GLASS: Rises gracefully up from below with floating spin
+      // 3D Tableware plate rises underneath steak
+      gsap.from(this.assets.tablewareGroup.position, {
+        y: -4.5,
+        duration: 2.2,
+        ease: 'power3.out'
+      });
+
+      // 3D DRINK / JUICE GLASS: Rises gracefully on the right
       gsap.from(this.assets.juiceGlassGroup.position, {
-        y: -7.0,
-        x: 3.5,
-        duration: 2.6,
-        delay: 0.15,
+        y: -5.0,
+        x: 2.5,
+        duration: 2.4,
+        delay: 0.1,
         ease: 'power3.out'
       });
       gsap.from(this.assets.juiceGlassGroup.rotation, {
-        y: -Math.PI * 1.5,
-        x: 0.6,
-        duration: 2.8,
+        y: -Math.PI * 0.8,
+        duration: 2.4,
         ease: 'power2.out'
       });
 
-      // Floating orange slices & whole orange rise together
+      // Floating orange slices & whole orange rise into their neat peripheral positions
       if (this.assets.orangeSlicesGroup) {
         this.assets.orangeSlicesGroup.children.forEach((slice, idx) => {
           gsap.from(slice.position, {
-            y: -5.0 - idx,
-            duration: 2.4 + idx * 0.2,
+            y: -4.0 - idx,
+            duration: 2.2 + idx * 0.2,
             delay: 0.1 * idx,
             ease: 'power3.out'
           });
@@ -191,9 +197,9 @@ class Experience {
 
       if (this.assets.wholeOrange) {
         gsap.from(this.assets.wholeOrange.position, {
-          y: -5.5,
-          duration: 2.6,
-          delay: 0.2,
+          y: -4.5,
+          duration: 2.4,
+          delay: 0.15,
           ease: 'power3.out'
         });
       }
@@ -243,54 +249,54 @@ class Experience {
     tlHeroScroll
       // Camera dollies in closer with dynamic perspective
       .to(this.camera.position, {
-        x: 0.6,
-        y: 1.2,
-        z: 5.5,
+        x: 0.2,
+        y: 0.8,
+        z: 6.2,
         ease: 'none'
       }, 0)
       .to(this.cameraTarget, {
-        x: 0.2,
-        y: 0.5,
-        z: 0.2,
+        x: 0.0,
+        y: 0.2,
+        z: 0.0,
         ease: 'none'
       }, 0)
       // ORANGE JUICE GLASS: Dramatic cinematic rotation revealing crystal refractions & liquid depths
       .to(this.assets.juiceGlassGroup.rotation, {
-        y: Math.PI * 1.6, // Rich 290° full rotation
-        x: 0.35,          // Tilted top-down reveal of vibrant orange liquid surface & ice
-        z: -0.15,
+        y: Math.PI * 1.6,
+        x: 0.15,
+        z: -0.05,
         ease: 'none'
       }, 0)
       .to(this.assets.juiceGlassGroup.position, {
         x: 1.2,
-        y: -0.2,
+        y: -0.3,
         z: 0.6,
         ease: 'none'
       }, 0)
-      // Steak gently drifts back into artistic depth
+      // Steak & Plate gently drift back into artistic depth together
       .to(this.assets.steakGroup.position, {
-        x: -4.2,
+        x: -3.4,
         y: 0.2,
-        z: -2.8,
+        z: -1.8,
+        ease: 'none'
+      }, 0)
+      .to(this.assets.tablewareGroup.position, {
+        x: -3.4,
+        y: -0.3,
+        z: -1.8,
         ease: 'none'
       }, 0)
       .to(this.assets.steakGroup.rotation, {
-        x: 0.8,
-        y: 0.4,
-        z: 0.1,
+        x: 0.4,
+        y: 0.2,
+        z: 0.05,
         ease: 'none'
       }, 0)
-      // Floating orange slices swoop around the rotating glass cup
+      // Floating orange slices swoop around cleanly
       .to(this.assets.orangeSlicesGroup.children[0].position, {
-        x: -1.4,
-        y: 0.8,
-        z: 2.2,
-        ease: 'none'
-      }, 0)
-      .to(this.assets.orangeSlicesGroup.children[0].rotation, {
-        x: 2.1,
-        y: 0.8,
-        z: 1.2,
+        x: 3.2,
+        y: 1.2,
+        z: 1.0,
         ease: 'none'
       }, 0)
       .to('#heroCenterBrand', {
@@ -422,17 +428,17 @@ class Experience {
       .to(this.camera.position, { x: 0, y: 2.2, z: 6.8, ease: 'none' }, 0)
       .to(this.cameraTarget, { x: 0, y: 0.2, z: 0, ease: 'none' }, 0)
       // Plate & Cutlery slide into position under steak
-      .to(this.assets.tablewareGroup.position, { x: -0.6, y: -0.4, z: 0, ease: 'none' }, 0)
+      .to(this.assets.tablewareGroup.position, { x: -1.4, y: -0.4, z: 0, ease: 'none' }, 0)
       // Steak rests elegantly upon the ceramic plate
-      .to(this.assets.steakGroup.scale, { x: 1.0, y: 1.0, z: 1.0, ease: 'none' }, 0)
-      .to(this.assets.steakGroup.position, { x: -0.6, y: -0.05, z: 0, ease: 'none' }, 0)
+      .to(this.assets.steakGroup.scale, { x: 0.85, y: 0.85, z: 0.85, ease: 'none' }, 0)
+      .to(this.assets.steakGroup.position, { x: -1.4, y: 0.2, z: 0, ease: 'none' }, 0)
       .to(this.assets.steakGroup.rotation, { x: 0.2, y: 0.1, z: 0, ease: 'none' }, 0)
-      // Glass slides into place beside plate
-      .to(this.assets.juiceGlassGroup.position, { x: 2.6, y: -0.5, z: 0.3, ease: 'none' }, 0)
+      // Glass slides into place beside plate with clear spacing
+      .to(this.assets.juiceGlassGroup.position, { x: 2.2, y: -0.4, z: 0.3, ease: 'none' }, 0)
       .to(this.assets.juiceGlassGroup.rotation, { y: Math.PI * 2.2, ease: 'none' }, 0)
       // Slices and whole orange orbit gracefully into framing composition
-      .to(this.assets.wholeOrange.position, { x: -3.2, y: -0.4, z: 0.8, ease: 'none' }, 0)
-      .to(this.assets.orangeSlicesGroup.children[0].position, { x: 1.4, y: -0.6, z: 1.4, ease: 'none' }, 0)
+      .to(this.assets.wholeOrange.position, { x: -3.6, y: -0.4, z: 0.8, ease: 'none' }, 0)
+      .to(this.assets.orangeSlicesGroup.children[0].position, { x: 3.4, y: -0.6, z: 1.2, ease: 'none' }, 0)
       .to(this.assets.orangeSlicesGroup.children[0].rotation, { x: 1.2, y: 0.2, z: 0.5, ease: 'none' }, 0);
 
     // Triad columns reveal
@@ -456,7 +462,25 @@ class Experience {
         trigger: '#breakdown',
         start: 'top 80%',
         end: 'bottom 40%',
-        scrub: 1.2
+        scrub: 1.2,
+        onEnter: () => {
+          // Restore all scales if returning to breakdown
+          const activeBtn = document.querySelector('.switcher-pill.active');
+          const target = activeBtn ? activeBtn.getAttribute('data-target') : 'steak';
+          this.focus3DObject(target);
+        },
+        onLeaveBack: () => {
+          // Reset all objects to visible when scrolling up out of breakdown
+          if (this.assets) {
+            gsap.to(this.assets.steakGroup.scale, { x: 1.0, y: 1.0, z: 1.0, duration: 0.5 });
+            gsap.to(this.assets.juiceGlassGroup.scale, { x: 1.08, y: 1.08, z: 1.08, duration: 0.5 });
+            gsap.to(this.assets.wholeOrange.scale, { x: 1.0, y: 1.0, z: 1.0, duration: 0.5 });
+            if (this.assets.orangeSlicesGroup) gsap.to(this.assets.orangeSlicesGroup.scale, { x: 1.0, y: 1.0, z: 1.0, duration: 0.5 });
+            if (this.assets.tablewareGroup) gsap.to(this.assets.tablewareGroup.scale, { x: 0.9, y: 0.9, z: 0.9, duration: 0.5 });
+            if (this.assets.rosemaryGroup) gsap.to(this.assets.rosemaryGroup.scale, { x: 0.95, y: 0.95, z: 0.95, duration: 0.5 });
+            if (this.assets.seasoningGroup) gsap.to(this.assets.seasoningGroup.scale, { x: 1.0, y: 1.0, z: 1.0, duration: 0.5 });
+          }
+        }
       }
     });
 
@@ -502,10 +526,25 @@ class Experience {
         follower.style.top = `${e.clientY}px`;
       });
 
-      const interactiveElements = document.querySelectorAll('a, button, .fact-card, .switcher-pill, .orbital-tag, .steak-fact-card');
+      const interactiveElements = document.querySelectorAll('a, button, .fact-card, .switcher-pill, .orbital-tag, .steak-fact-card, .hero-top-left-circle');
       interactiveElements.forEach((el) => {
         el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
         el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    }
+
+    // Top-Left "CLICK TO ENTER!" Button -> Confetti Burst with Steak & Orange Emojis + Scroll Down
+    const enterCircleBtn = document.getElementById('heroTopLeftCircle');
+    if (enterCircleBtn) {
+      enterCircleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.triggerCulinaryEmojiBurst(e.clientX || 60, e.clientY || 60);
+
+        // Smoothly scroll down to begin the experience
+        const targetSection = document.querySelector('#citrus');
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
       });
     }
 
@@ -535,17 +574,90 @@ class Experience {
     // 3. 360 Interactive Inspect Button
     const inspectBtn = document.getElementById('interactiveInspectBtn');
     if (inspectBtn) {
-      inspectBtn.addEventListener('click', () => {
-        gsap.to(this.assets.steakGroup.rotation, {
-          y: '+=6.28',
-          duration: 3,
-          ease: 'power2.inOut'
+      let isSpinning = false;
+      inspectBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (isSpinning || !this.assets) return;
+        isSpinning = true;
+
+        // Visual feedback on the button
+        inspectBtn.classList.add('active');
+        const originalText = inspectBtn.innerHTML;
+        inspectBtn.innerHTML = '<span>✦ ROTATING 360°...</span>';
+
+        // 1. Full 360 camera orbit around the scene
+        const currentCamRadius = Math.sqrt(this.camera.position.x ** 2 + this.camera.position.z ** 2) || 7.5;
+        const startAngle = Math.atan2(this.camera.position.x, this.camera.position.z);
+        const orbitObj = { angle: startAngle, camY: this.camera.position.y };
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            isSpinning = false;
+            inspectBtn.classList.remove('active');
+            inspectBtn.innerHTML = originalText;
+          }
         });
-        gsap.to(this.assets.juiceGlassGroup.rotation, {
-          y: '-=6.28',
-          duration: 3,
-          ease: 'power2.inOut'
-        });
+
+        // Orbit camera in a glamorous 360 arc while floating slightly up and down
+        tl.to(orbitObj, {
+          angle: startAngle + Math.PI * 2,
+          camY: orbitObj.camY + 0.8,
+          duration: 3.2,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            this.camera.position.x = Math.sin(orbitObj.angle) * currentCamRadius;
+            this.camera.position.z = Math.cos(orbitObj.angle) * currentCamRadius;
+            this.camera.position.y = orbitObj.camY;
+          }
+        }, 0);
+
+        // Return camera height gently back
+        tl.to(orbitObj, {
+          camY: this.camera.position.y,
+          duration: 1.2,
+          ease: 'power1.out'
+        }, 2.0);
+
+        // Spin the 3D orange juice glass cup in full 360 glamour
+        if (this.assets.juiceGlassGroup) {
+          tl.to(this.assets.juiceGlassGroup.rotation, {
+            y: `+=${Math.PI * 2}`,
+            x: `+=${0.2}`,
+            duration: 3.2,
+            ease: 'power2.inOut'
+          }, 0);
+        }
+
+        // Spin the 3D steak in full 360 tilt
+        if (this.assets.steakGroup) {
+          tl.to(this.assets.steakGroup.rotation, {
+            y: `+=${Math.PI * 2}`,
+            x: `+=${0.3}`,
+            duration: 3.2,
+            ease: 'power2.inOut'
+          }, 0);
+        }
+
+        // Spin whole orange and slices
+        if (this.assets.wholeOrange) {
+          tl.to(this.assets.wholeOrange.rotation, {
+            y: `+=${Math.PI * 2}`,
+            duration: 3.0,
+            ease: 'power2.inOut'
+          }, 0);
+        }
+
+        if (this.assets.orangeSlicesGroup) {
+          this.assets.orangeSlicesGroup.children.forEach((slice, i) => {
+            tl.to(slice.rotation, {
+              z: `+=${Math.PI * (i % 2 === 0 ? 2 : -2)}`,
+              duration: 3.0,
+              ease: 'power2.inOut'
+            }, 0);
+          });
+        }
       });
     }
 
@@ -608,20 +720,72 @@ class Experience {
   }
 
   focus3DObject(type) {
-    if (this.isReducedMotion || !this.assets) return;
+    if (!this.assets) return;
+
+    // Isolate chosen item and hide others with elegant fade/scale animation
+    const steak = this.assets.steakGroup;
+    const juice = this.assets.juiceGlassGroup;
+    const orange = this.assets.wholeOrange;
+    const slices = this.assets.orangeSlicesGroup;
+    const plate = this.assets.tablewareGroup;
+    const rosemary = this.assets.rosemaryGroup;
+    const seasonings = this.assets.seasoningGroup;
 
     if (type === 'steak') {
-      gsap.to(this.camera.position, { x: -1.5, y: 3.2, z: 3.8, duration: 1.2, ease: 'power2.out' });
-      gsap.to(this.cameraTarget, { x: -1.5, y: 0, z: 0, duration: 1.2, ease: 'power2.out' });
-      gsap.to(this.assets.steakGroup.rotation, { y: '+=1.5', duration: 1.2 });
+      // Show ONLY steak: bring right to center stage and spotlight it
+      gsap.to(steak.scale, { x: 1.4, y: 1.4, z: 1.4, duration: 0.8, ease: 'power2.out' });
+      gsap.to(steak.position, { x: 0, y: 0.2, z: 0.8, duration: 0.8, ease: 'power2.out' });
+      gsap.to(steak.rotation, { x: 0.45, y: '+=1.6', z: 0, duration: 1.2, ease: 'power2.out' });
+      if (rosemary) gsap.to(rosemary.position, { x: -0.4, y: 0.65, z: 1.1, duration: 0.8 });
+
+      // Hide juice, oranges, plate, slices
+      if (juice) gsap.to(juice.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (orange) gsap.to(orange.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (slices) gsap.to(slices.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (plate) gsap.to(plate.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (seasonings) gsap.to(seasonings.scale, { x: 1.0, y: 1.0, z: 1.0, duration: 0.5 });
+
+      gsap.to(this.camera.position, { x: 0, y: 1.2, z: 4.2, duration: 1.0, ease: 'power2.out' });
+      gsap.to(this.cameraTarget, { x: 0, y: 0.2, z: 0.8, duration: 1.0, ease: 'power2.out' });
+
     } else if (type === 'juice') {
-      gsap.to(this.camera.position, { x: 1.8, y: 2.8, z: 3.5, duration: 1.2, ease: 'power2.out' });
-      gsap.to(this.cameraTarget, { x: 1.8, y: 0.5, z: 0, duration: 1.2, ease: 'power2.out' });
-      gsap.to(this.assets.juiceGlassGroup.rotation, { y: '+=1.5', duration: 1.2 });
+      // Show ONLY orange juice glass cup: center stage hero spotlight
+      gsap.to(juice.scale, { x: 1.4, y: 1.4, z: 1.4, duration: 0.8, ease: 'power2.out' });
+      gsap.to(juice.position, { x: 0, y: -0.8, z: 0.8, duration: 0.8, ease: 'power2.out' });
+      gsap.to(juice.rotation, { x: 0.1, y: '+=2.0', z: 0, duration: 1.2, ease: 'power2.out' });
+
+      // Hide steak, orange, plate, rosemary
+      if (steak) gsap.to(steak.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (orange) gsap.to(orange.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (slices) gsap.to(slices.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (plate) gsap.to(plate.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (rosemary) gsap.to(rosemary.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (seasonings) gsap.to(seasonings.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+
+      gsap.to(this.camera.position, { x: 0, y: 1.2, z: 4.4, duration: 1.0, ease: 'power2.out' });
+      gsap.to(this.cameraTarget, { x: 0, y: 0.4, z: 0.8, duration: 1.0, ease: 'power2.out' });
+
     } else if (type === 'orange') {
-      gsap.to(this.camera.position, { x: 0, y: 2.2, z: 3.2, duration: 1.2, ease: 'power2.out' });
-      gsap.to(this.cameraTarget, { x: 0, y: -0.3, z: 1.8, duration: 1.2, ease: 'power2.out' });
-      gsap.to(this.assets.wholeOrange.rotation, { y: '+=1.5', duration: 1.2 });
+      // Show ONLY whole orange & fresh orange slices: center stage
+      gsap.to(orange.scale, { x: 1.35, y: 1.35, z: 1.35, duration: 0.8, ease: 'power2.out' });
+      gsap.to(orange.position, { x: -0.8, y: 0.0, z: 0.8, duration: 0.8, ease: 'power2.out' });
+      gsap.to(orange.rotation, { y: '+=2.0', duration: 1.2, ease: 'power2.out' });
+
+      if (slices) {
+        gsap.to(slices.scale, { x: 1.1, y: 1.1, z: 1.1, duration: 0.8 });
+        gsap.to(slices.children[0].position, { x: 1.2, y: 0.2, z: 1.2, duration: 0.8 });
+        gsap.to(slices.children[0].rotation, { x: 1.2, y: 0.4, z: 0.6, duration: 1.2 });
+      }
+
+      // Hide steak, juice, plate, rosemary
+      if (steak) gsap.to(steak.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (juice) gsap.to(juice.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (plate) gsap.to(plate.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (rosemary) gsap.to(rosemary.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+      if (seasonings) gsap.to(seasonings.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5 });
+
+      gsap.to(this.camera.position, { x: 0, y: 1.2, z: 4.2, duration: 1.0, ease: 'power2.out' });
+      gsap.to(this.cameraTarget, { x: 0, y: 0.1, z: 0.8, duration: 1.0, ease: 'power2.out' });
     }
   }
 
@@ -649,17 +813,43 @@ class Experience {
   }
 
   initAudioAtmosphere() {
-    // Subtle procedural ambient sound generator using Web Audio API (gentle restaurant/kitchen binaural warm sizzle & citrus pour harmonic)
+    // Calming procedural ambient soundscape generator using Web Audio API
+    // Harmonious pentatonic chords, warm electric piano / celesta tones, soft culinary warmth
     const soundBtn = document.getElementById('soundToggle');
     let audioCtx = null;
     let isPlaying = false;
-    let sizzleGain = null;
+    let masterGain = null;
+    let sequenceTimer = null;
 
     soundBtn?.addEventListener('click', () => {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        
-        // Pink noise buffer for soft culinary sizzle
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Warm ambient drone / soft harmonic pad
+        const baseFreqs = [130.81, 164.81, 196.00, 246.94]; // C3, E3, G3, B3 (calming Cmaj7 chord)
+        baseFreqs.forEach(freq => {
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(450, audioCtx.currentTime);
+
+          oscGain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+
+          osc.connect(filter);
+          filter.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start();
+        });
+
+        // Subtle pink noise filter for cozy culinary warmth (gentle fireplace / kitchen atmosphere)
         const bufferSize = audioCtx.sampleRate * 2;
         const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const output = noiseBuffer.getChannelData(0);
@@ -669,25 +859,50 @@ class Experience {
           b0 = 0.99886 * b0 + white * 0.0555179;
           b1 = 0.99332 * b1 + white * 0.0750759;
           b2 = 0.96900 * b2 + white * 0.1538520;
-          output[i] = (b0 + b1 + b2) * 0.04;
+          output[i] = (b0 + b1 + b2) * 0.02;
         }
 
         const whiteNoise = audioCtx.createBufferSource();
         whiteNoise.buffer = noiseBuffer;
         whiteNoise.loop = true;
 
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1200;
-        filter.Q.value = 1.0;
+        const noiseFilter = audioCtx.createBiquadFilter();
+        noiseFilter.type = 'bandpass';
+        noiseFilter.frequency.setValueAtTime(800, audioCtx.currentTime);
+        noiseFilter.Q.setValueAtTime(0.6, audioCtx.currentTime);
 
-        sizzleGain = audioCtx.createGain();
-        sizzleGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.015, audioCtx.currentTime);
 
-        whiteNoise.connect(filter);
-        filter.connect(sizzleGain);
-        sizzleGain.connect(audioCtx.destination);
+        whiteNoise.connect(noiseFilter);
+        noiseFilter.connect(noiseGain);
+        noiseGain.connect(masterGain);
         whiteNoise.start();
+
+        // Calming pentatonic melody chime generator (plays soft, resonant notes periodically)
+        const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33]; // C D E G A C D
+        const playCalmChime = () => {
+          if (!isPlaying || !audioCtx) return;
+          const noteFreq = scale[Math.floor(Math.random() * scale.length)];
+          const chimeOsc = audioCtx.createOscillator();
+          const chimeGain = audioCtx.createGain();
+
+          chimeOsc.type = 'sine';
+          chimeOsc.frequency.setValueAtTime(noteFreq, audioCtx.currentTime);
+
+          const now = audioCtx.currentTime;
+          chimeGain.gain.setValueAtTime(0.001, now);
+          chimeGain.gain.linearRampToValueAtTime(0.04, now + 0.15);
+          chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+          chimeOsc.connect(chimeGain);
+          chimeGain.connect(masterGain);
+
+          chimeOsc.start(now);
+          chimeOsc.stop(now + 3.3);
+        };
+
+        sequenceTimer = setInterval(playCalmChime, 2400);
       }
 
       if (audioCtx.state === 'suspended') {
@@ -696,15 +911,54 @@ class Experience {
 
       isPlaying = !isPlaying;
       if (isPlaying) {
-        sizzleGain.gain.setTargetAtTime(0.12, audioCtx.currentTime, 0.5);
+        masterGain.gain.setTargetAtTime(0.35, audioCtx.currentTime, 0.8);
         soundBtn.style.color = '#EF752B';
         soundBtn.style.borderColor = '#EF752B';
+        soundBtn.classList.add('playing');
       } else {
-        sizzleGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.5);
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.8);
         soundBtn.style.color = '';
         soundBtn.style.borderColor = '';
+        soundBtn.classList.remove('playing');
       }
     });
+  }
+
+  triggerCulinaryEmojiBurst(originX, originY) {
+    // Burst of vibrant orange and steak emojis flying outward
+    const emojis = ['🥩', '🍊', '🥩', '🍊', '✨', '🌿', '🥩', '🍊'];
+    const count = 36;
+    const container = document.body;
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'emoji-particle';
+      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = 80 + Math.random() * 220;
+      const targetX = Math.cos(angle) * velocity;
+      const targetY = Math.sin(angle) * velocity + (Math.random() * 40);
+      const rotation = (Math.random() - 0.5) * 720;
+      const size = 18 + Math.random() * 22;
+
+      el.style.left = `${originX}px`;
+      el.style.top = `${originY}px`;
+      el.style.fontSize = `${size}px`;
+
+      container.appendChild(el);
+
+      gsap.to(el, {
+        x: targetX,
+        y: targetY,
+        rotation: rotation,
+        opacity: 0,
+        scale: 0.3,
+        duration: 1.2 + Math.random() * 0.8,
+        ease: 'power2.out',
+        onComplete: () => el.remove()
+      });
+    }
   }
 
   onMouseMove(e) {

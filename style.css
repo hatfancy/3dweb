@@ -15,7 +15,7 @@
   --charcoal-light: #2A2A28;
   --sage: #858B68;
   --sage-light: #A5AB89;
-  --text-muted: #6B6862;
+  --text-muted: #5A5752;
   --text-subtle: #8A867E;
   
   --font-serif: 'Cinzel', Georgia, serif;
@@ -46,8 +46,8 @@ body {
   overflow-x: hidden;
   background-color: var(--ivory);
   background-image: 
-    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.7) 0%, rgba(247, 244, 239, 0) 70%),
-    radial-gradient(circle at 80% 80%, rgba(239, 117, 43, 0.05) 0%, rgba(247, 244, 239, 0) 50%);
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.85) 0%, rgba(247, 244, 239, 0) 70%),
+    radial-gradient(circle at 80% 80%, rgba(239, 117, 43, 0.04) 0%, rgba(247, 244, 239, 0) 50%);
   min-height: 100vh;
   cursor: default;
 }
@@ -62,7 +62,7 @@ body {
   width: 100vw;
   height: 100vh;
   z-index: 1;
-  pointer-events: none; /* Pointer passes to UI or handled via JS raycaster */
+  pointer-events: none;
   outline: none;
 }
 
@@ -212,7 +212,7 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 1.75rem 3.5rem;
+  padding: 1.5rem 3.5rem;
   z-index: 100;
   display: flex;
   justify-content: space-between;
@@ -222,10 +222,10 @@ body {
 }
 
 .site-header.scrolled {
-  padding: 1.1rem 3.5rem;
-  background-color: rgba(247, 244, 239, 0.85);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(228, 220, 207, 0.7);
+  padding: 1rem 3.5rem;
+  background-color: rgba(247, 244, 239, 0.90);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(228, 220, 207, 0.8);
 }
 
 .header-logo {
@@ -252,17 +252,17 @@ body {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(10px);
-  padding: 0.6rem 1.6rem;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  padding: 0.55rem 1.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(228, 220, 207, 0.8);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(228, 220, 207, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
 .nav-link {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   text-decoration: none;
   color: var(--charcoal);
   font-weight: 500;
@@ -294,7 +294,7 @@ body {
 }
 
 .sound-toggle-btn {
-  background: none;
+  background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--cream-dark);
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
@@ -345,6 +345,104 @@ body {
 }
 
 /* --------------------------------------------------------------------------
+   REFERENCE-INSPIRED EDITORIAL ACCENTS
+   -------------------------------------------------------------------------- */
+.hero-top-left-circle {
+  position: fixed;
+  top: 1.5rem;
+  left: 2rem;
+  z-index: 150;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.inner-circle-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 23, 21, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s var(--ease-cinematic);
+}
+
+.inner-circle-btn span {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  color: var(--charcoal);
+  text-transform: uppercase;
+}
+
+.hero-top-left-circle:hover .inner-circle-btn {
+  transform: scale(1.08);
+  border-color: var(--orange-bright);
+  background: var(--orange-bright);
+}
+
+.hero-top-left-circle:hover .inner-circle-btn span {
+  color: #fff;
+}
+
+/* Floating Culinary Emoji Particles Burst */
+.emoji-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  user-select: none;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+/* Sound Toggle Button Playing State */
+.sound-toggle-btn.playing {
+  background: rgba(239, 117, 43, 0.12);
+  border-color: var(--orange-bright);
+  color: var(--orange-bright);
+}
+
+.sound-toggle-btn.playing .sound-icon {
+  animation: soundPulse 1.4s infinite ease-in-out;
+}
+
+@keyframes soundPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* Minimal Central Label like reference image "SILENCIO ® VISUAL LANGUAGES" */
+.hero-center-brand {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.center-brand-text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: rgba(23, 23, 21, 0.60);
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 220, 207, 0.7);
+}
+
+/* --------------------------------------------------------------------------
    PROGRESS AND COUNTER
    -------------------------------------------------------------------------- */
 .scroll-progress-line {
@@ -366,7 +464,7 @@ body {
   font-size: 0.78rem;
   letter-spacing: 0.2em;
   padding: 0.45rem 1rem;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(8px);
   border: 1px solid var(--cream-dark);
   border-radius: 999px;
@@ -472,108 +570,45 @@ body {
   max-width: 680px;
 }
 
-/* Top-left editorial circular badge matching reference image */
-.hero-top-left-circle {
-  position: fixed;
-  top: 1.5rem;
-  left: 2rem;
-  z-index: 150;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.inner-circle-btn {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 1px solid rgba(23, 23, 21, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(8px);
-  transition: all 0.3s var(--ease-cinematic);
-}
-
-.inner-circle-btn span {
-  font-family: var(--font-sans);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.15;
-  color: var(--charcoal);
-  text-transform: uppercase;
-}
-
-.hero-top-left-circle:hover .inner-circle-btn {
-  transform: scale(1.1);
-  border-color: var(--orange-bright);
-  background: var(--orange-bright);
-}
-
-.hero-top-left-circle:hover .inner-circle-btn span {
-  color: #fff;
-}
-
-/* Minimal Central Label like reference image "SILENCIO ® VISUAL LANGUAGES" */
-.hero-center-brand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 5;
-  pointer-events: none;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.center-brand-text {
-  font-family: var(--font-sans);
-  font-size: clamp(0.72rem, 1.1vw, 0.88rem);
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  color: rgba(23, 23, 21, 0.65);
-  text-transform: uppercase;
-  background: rgba(247, 244, 239, 0.6);
-  padding: 0.4rem 1.2rem;
-  border-radius: 4px;
-}
-
 /* --------------------------------------------------------------------------
-   1. HERO SECTION
+   1. HERO SECTION (Clean, balanced layout with ample 3D breathing room)
    -------------------------------------------------------------------------- */
 .section-hero {
   height: 100vh;
   min-height: 700px;
   padding: 0 6vw;
   display: flex;
-  align-items: flex-end; /* Position textual hero slightly lower/peripheral like high fashion advertising */
-  padding-bottom: 5rem;
+  align-items: center;
+  justify-content: flex-end; /* Place headline gracefully to the right */
   position: relative;
   pointer-events: none;
 }
 
 .hero-content {
-  max-width: 640px;
-  pointer-events: auto; /* Re-enable buttons and links */
-  z-index: 10;
+  max-width: 520px;
+  pointer-events: auto;
+  z-index: 20;
+  background: rgba(247, 244, 239, 0.72);
+  backdrop-filter: blur(14px);
+  padding: 2.5rem 2.8rem;
+  border-radius: 20px;
+  border: 1px solid rgba(228, 220, 207, 0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
 }
 
 .eyebrow-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.4rem 1rem;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
+  padding: 0.35rem 0.9rem;
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(228, 220, 207, 0.9);
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.16em;
   font-weight: 600;
   color: var(--charcoal);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .eyebrow-pill .pip {
@@ -591,12 +626,12 @@ body {
 
 .hero-headline {
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
-  line-height: 0.96;
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  line-height: 1.0;
   font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--charcoal);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
   display: flex;
   flex-direction: column;
 }
@@ -608,63 +643,61 @@ body {
 }
 
 .hero-desc {
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-muted);
-  max-width: 480px;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.8rem;
 }
 
 .hero-cta-group {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   background-color: var(--charcoal);
   color: var(--ivory);
   text-decoration: none;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  padding: 1rem 1.8rem;
+  padding: 0.9rem 1.6rem;
   border-radius: 999px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(23, 23, 21, 0.15);
+  box-shadow: 0 10px 25px rgba(23, 23, 21, 0.12);
   transition: all 0.3s var(--ease-cinematic);
 }
 
 .btn-primary:hover {
   background-color: var(--orange-deep);
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(217, 78, 22, 0.25);
+  box-shadow: 0 14px 30px rgba(217, 78, 22, 0.22);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
   color: var(--charcoal);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  padding: 1rem 1.6rem;
+  letter-spacing: 0.08em;
+  padding: 0.9rem 1.4rem;
   border-radius: 999px;
   border: 1px solid var(--cream-dark);
   cursor: pointer;
   transition: all 0.25s;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover, .btn-secondary.active {
   border-color: var(--orange-bright);
   color: var(--orange-bright);
   background: white;
@@ -692,15 +725,15 @@ body {
 /* Scroll Discover badge */
 .hero-scroll-discover {
   position: absolute;
-  bottom: 3.5rem;
+  bottom: 2.5rem;
   left: 6vw;
   z-index: 10;
   pointer-events: auto;
 }
 
 .scroll-circle {
-  width: 90px;
-  height: 90px;
+  width: 82px;
+  height: 82px;
   position: relative;
   display: flex;
   align-items: center;
@@ -730,7 +763,7 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 1.1rem;
+  font-size: 1.0rem;
   color: var(--orange-bright);
   animation: bounceArrow 2s infinite ease-in-out;
 }
@@ -743,10 +776,10 @@ body {
 .hero-micro-notes {
   position: absolute;
   right: 6vw;
-  bottom: 3.5rem;
+  bottom: 2.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
   z-index: 10;
   text-align: right;
   pointer-events: auto;
@@ -759,21 +792,29 @@ body {
 
 .note-val {
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--charcoal);
   line-height: 1;
 }
 
 .note-lbl {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   letter-spacing: 0.16em;
   color: var(--text-subtle);
   font-weight: 600;
   margin-top: 3px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .section-hero {
+    justify-content: center;
+    padding-bottom: 2rem;
+  }
+  .hero-content {
+    max-width: 100%;
+    padding: 1.8rem;
+  }
   .hero-micro-notes {
     display: none;
   }
@@ -783,7 +824,7 @@ body {
    2. SECTION TWO: CITRUS SPLIT
    -------------------------------------------------------------------------- */
 .section-citrus {
-  min-height: 140vh; /* Extra height for comfortable scroll trigger scrubbing */
+  min-height: 140vh;
   padding-top: 6rem;
 }
 
@@ -830,7 +871,7 @@ body {
 }
 
 .fact-card {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(228, 220, 207, 0.9);
   border-radius: 16px;
@@ -963,7 +1004,7 @@ body {
 }
 
 .orbital-box {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(228, 220, 207, 0.95);
   border-radius: 10px;
@@ -1024,7 +1065,7 @@ body {
 }
 
 .steak-fact-card {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(228, 220, 207, 0.9);
   border-radius: 14px;
@@ -1109,7 +1150,7 @@ body {
   align-items: stretch;
   gap: 2rem;
   margin: 5rem 0 3.5rem;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(228, 220, 207, 0.95);
   border-radius: 20px;
@@ -1217,7 +1258,7 @@ body {
 }
 
 .switcher-pill {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   border: 1px solid var(--cream-dark);
   border-radius: 999px;
@@ -1252,7 +1293,7 @@ body {
 
 .breakdown-sheet {
   display: none;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(228, 220, 207, 0.95);
   border-radius: 20px;

@@ -9,11 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "three": "^0.160.0",
+    "canvas-confetti": "^1.9.2",
     "gsap": "^3.12.5",
-    "canvas-confetti": "^1.9.2"
+    "three": "^0.160.0"
   },
   "devDependencies": {
+    "playwright": "^1.65.1",
     "vite": "^5.0.12"
   }
 }

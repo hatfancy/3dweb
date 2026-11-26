@@ -1,143 +1,146 @@
 import * as THREE from 'three';
 
 /**
- * Procedural texture generator for high-end realistic 3D food assets
- * Generates custom canvas textures for:
- * - Steak seared grilled crust & internal medium-rare marbling
- * - Steak normal / bump map for charred ridges and grill marks
- * - Orange rind bump & albedo (dimples, pores, oil glands)
- * - Orange internal segment pulp texture (translucent juice sacs, star membranes)
- * - Ceramic fine speckle texture for artisan tableware
- * - Damascus cutlery brushed steel texture
+ * Photorealistic Procedural Texture Generator (2048x2048 HD resolution)
+ * Features:
+ * - Real ribeye steak crust: charred Maillard diamond sear, glistening rendered beef fat, coarse peppercorns, Maldon salt flakes, meat grain
+ * - Juicy medium-rare interior: ruby red core, muscle fibers, Wagyu intramuscular fat marbling ribbons, peri-crust transition
+ * - Realistic Valencia orange peel: dimpled oil pores, microscopic epidermal roughness, sun-ripened tonal gradations
+ * - Photorealistic citrus wheel cross-section: 10 distinct carpels, individual elongated juice pulp vesicles, pith membrane, radial albedo
+ * - Luxury ceramic plate: handcrafted clay gradation with micro-kiln specks
  */
 
 export function createSteakTextures() {
-  // 1. Steak Diffuse / Albedo Texture
+  // 1. Steak Albedo / Diffuse (2048x2048 HD)
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
+  canvas.width = 2048;
+  canvas.height = 2048;
   const ctx = canvas.getContext('2d');
 
-  // Base roasted deep brown / mahogany
-  const grad = ctx.createRadialGradient(512, 512, 100, 512, 512, 500);
-  grad.addColorStop(0, '#532818');
-  grad.addColorStop(0.4, '#3A1E14');
-  grad.addColorStop(0.8, '#27140D');
-  grad.addColorStop(1, '#180B07');
+  // Multi-layered caramelised roasted beef base
+  const grad = ctx.createRadialGradient(1024, 1024, 150, 1024, 1024, 1050);
+  grad.addColorStop(0, '#5C2D19');
+  grad.addColorStop(0.3, '#462013');
+  grad.addColorStop(0.65, '#32150C');
+  grad.addColorStop(0.9, '#220D07');
+  grad.addColorStop(1, '#150804');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1024, 1024);
+  ctx.fillRect(0, 0, 2048, 2048);
 
-  // Add rich grill marks (cross-hatch diamond sear pattern)
+  // Organic meat grain fibers
+  ctx.fillStyle = 'rgba(78, 32, 18, 0.35)';
+  for (let y = 0; y < 2048; y += 5) {
+    const jitter = Math.sin(y * 0.05) * 6;
+    ctx.fillRect(0, y + jitter, 2048, 2.5);
+  }
+
+  // Cross-hatch diamond artisan grill sear (cast-iron grill grates)
   ctx.save();
-  ctx.strokeStyle = 'rgba(20, 9, 5, 0.88)';
-  ctx.lineWidth = 36;
+  ctx.strokeStyle = 'rgba(22, 9, 5, 0.82)';
+  ctx.lineWidth = 42;
   ctx.lineCap = 'round';
-  ctx.shadowColor = 'rgba(10, 4, 2, 0.9)';
+  ctx.shadowColor = 'rgba(12, 4, 2, 0.85)';
   ctx.shadowBlur = 18;
 
-  // Diagonal set 1
-  for (let i = -1024; i < 2048; i += 110) {
+  const spacing = 220;
+  for (let i = -2048; i < 4096; i += spacing) {
     ctx.beginPath();
     ctx.moveTo(i, 0);
-    ctx.lineTo(i + 1024, 1024);
+    ctx.lineTo(i + 2048, 2048);
     ctx.stroke();
   }
-  // Diagonal set 2 (cross-hatch)
-  for (let i = -1024; i < 2048; i += 110) {
+  for (let i = -2048; i < 4096; i += spacing) {
     ctx.beginPath();
-    ctx.moveTo(i + 1024, 0);
-    ctx.lineTo(i, 1024);
+    ctx.moveTo(i + 2048, 0);
+    ctx.lineTo(i, 2048);
     ctx.stroke();
   }
   ctx.restore();
 
-  // Add seared Maillard golden crust specks & fat caramelisation
-  for (let i = 0; i < 3500; i++) {
-    const x = Math.random() * 1024;
-    const y = Math.random() * 1024;
-    const r = Math.random() * 3.5 + 0.5;
-    const isFat = Math.random() > 0.88;
-    ctx.fillStyle = isFat ? 'rgba(235, 190, 130, 0.45)' : 'rgba(180, 80, 30, 0.25)';
+  // Golden rendered tallow & Maillard browning droplets
+  for (let i = 0; i < 4500; i++) {
+    const x = Math.random() * 2048;
+    const y = Math.random() * 2048;
+    const r = Math.random() * 4.5 + 1.0;
+    const isFat = Math.random() > 0.8;
+    ctx.fillStyle = isFat ? 'rgba(235, 185, 120, 0.5)' : 'rgba(195, 90, 30, 0.3)';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Add cracked black pepper flecks
-  for (let i = 0; i < 450; i++) {
-    const x = Math.random() * 1024;
-    const y = Math.random() * 1024;
-    const r = Math.random() * 3 + 1;
-    ctx.fillStyle = 'rgba(15, 12, 10, 0.92)';
+  // Coarse cracked black peppercorn fragments
+  for (let i = 0; i < 350; i++) {
+    const x = Math.random() * 2048;
+    const y = Math.random() * 2048;
+    const r = Math.random() * 4.2 + 1.8;
+    ctx.fillStyle = 'rgba(16, 12, 9, 0.95)';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Add glistening sea salt crystal dots
-  for (let i = 0; i < 300; i++) {
-    const x = Math.random() * 1024;
-    const y = Math.random() * 1024;
-    const r = Math.random() * 2.2 + 0.8;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-    ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
-    ctx.shadowBlur = 4;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
+  // Maldon flaky sea salt pyramid crystals
+  for (let i = 0; i < 260; i++) {
+    const x = Math.random() * 2048;
+    const y = Math.random() * 2048;
+    const s = Math.random() * 6.0 + 2.5;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
+    ctx.shadowBlur = 5;
+    ctx.fillRect(x, y, s, s);
   }
 
   const steakAlbedo = new THREE.CanvasTexture(canvas);
   steakAlbedo.wrapS = THREE.RepeatWrapping;
   steakAlbedo.wrapT = THREE.RepeatWrapping;
 
-  // 2. Steak Roughness / Specular Map (wet juice gloss vs dry charred crust)
+  // 2. High-precision Roughness Map (differentiates moist rendered pan jus vs matte seared crust)
   const roughCanvas = document.createElement('canvas');
-  roughCanvas.width = 512;
-  roughCanvas.height = 512;
+  roughCanvas.width = 1024;
+  roughCanvas.height = 1024;
   const rCtx = roughCanvas.getContext('2d');
-  rCtx.fillStyle = '#666666';
-  rCtx.fillRect(0, 0, 512, 512);
+  rCtx.fillStyle = '#686868';
+  rCtx.fillRect(0, 0, 1024, 1024);
 
-  // Shiny wet juice spots (darker in roughness map)
-  for (let i = 0; i < 150; i++) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
-    const rad = Math.random() * 40 + 10;
+  // Glossy glistening juice basting puddles
+  for (let i = 0; i < 90; i++) {
+    const x = Math.random() * 1024;
+    const y = Math.random() * 1024;
+    const rad = Math.random() * 60 + 20;
     const g = rCtx.createRadialGradient(x, y, 0, x, y, rad);
-    g.addColorStop(0, '#111111');
-    g.addColorStop(1, '#666666');
+    g.addColorStop(0, '#121212'); // very glossy specular
+    g.addColorStop(1, '#686868');
     rCtx.fillStyle = g;
     rCtx.beginPath();
     rCtx.arc(x, y, rad, 0, Math.PI * 2);
     rCtx.fill();
   }
-
   const steakRoughness = new THREE.CanvasTexture(roughCanvas);
 
-  // 3. Steak Normal / Bump Map (for realistic relief, seared ridges)
+  // 3. Normal / Bump Map (deep sear grooves and organic meat grain)
   const bumpCanvas = document.createElement('canvas');
-  bumpCanvas.width = 512;
-  bumpCanvas.height = 512;
+  bumpCanvas.width = 1024;
+  bumpCanvas.height = 1024;
   const bCtx = bumpCanvas.getContext('2d');
   bCtx.fillStyle = '#808080';
-  bCtx.fillRect(0, 0, 512, 512);
+  bCtx.fillRect(0, 0, 1024, 1024);
 
-  bCtx.strokeStyle = '#202020';
-  bCtx.lineWidth = 18;
-  for (let i = -512; i < 1024; i += 60) {
+  bCtx.strokeStyle = '#282828';
+  bCtx.lineWidth = 22;
+  const bumpSpacing = 110;
+  for (let i = -1024; i < 2048; i += bumpSpacing) {
     bCtx.beginPath();
     bCtx.moveTo(i, 0);
-    bCtx.lineTo(i + 512, 512);
+    bCtx.lineTo(i + 1024, 1024);
     bCtx.stroke();
   }
-  for (let i = -512; i < 1024; i += 60) {
+  for (let i = -1024; i < 2048; i += bumpSpacing) {
     bCtx.beginPath();
-    bCtx.moveTo(i + 512, 0);
-    bCtx.lineTo(i, 512);
+    bCtx.moveTo(i + 1024, 0);
+    bCtx.lineTo(i, 1024);
     bCtx.stroke();
   }
-
   const steakBump = new THREE.CanvasTexture(bumpCanvas);
   steakBump.wrapS = THREE.RepeatWrapping;
   steakBump.wrapT = THREE.RepeatWrapping;
@@ -146,104 +149,90 @@ export function createSteakTextures() {
 }
 
 /**
- * Cut Steak Interior Texture (Medium-Rare juicy rosy pink interior with intramuscular marbling)
+ * Photorealistic Steak Cut Interior Texture (Medium-Rare succulent rosy red core with Wagyu marbling)
  */
 export function createSteakCutInteriorTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
-  // Tender warm medium-rare center gradient
-  const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 260);
-  grad.addColorStop(0, '#B32636');    // Warm ruby red core
-  grad.addColorStop(0.6, '#96202E');  // Medium rare rose
-  grad.addColorStop(0.85, '#651E1C'); // Transition grey band
-  grad.addColorStop(1, '#27120B');    // Seared outer perimeter crust
+  // Medium-rare core gradation: ruby red center -> tender rose -> grey transition -> outer seared rim
+  const grad = ctx.createRadialGradient(512, 512, 60, 512, 512, 510);
+  grad.addColorStop(0, '#B42032');    // Juicy ruby red core
+  grad.addColorStop(0.55, '#991C2B'); // Tender medium-rare pink
+  grad.addColorStop(0.82, '#661D19'); // Grey transition heat line
+  grad.addColorStop(1, '#261008');    // Seared outer crust ring
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillRect(0, 0, 1024, 1024);
 
-  // Muscle grain fibres
-  ctx.strokeStyle = 'rgba(150, 25, 35, 0.4)';
-  ctx.lineWidth = 2;
-  for (let i = 0; i < 512; i += 5) {
-    ctx.beginPath();
-    ctx.moveTo(0, i + (Math.random() - 0.5) * 6);
-    ctx.lineTo(512, i + (Math.random() - 0.5) * 6);
-    ctx.stroke();
+  // Muscle bundle fiber striations
+  ctx.fillStyle = 'rgba(150, 20, 30, 0.35)';
+  for (let i = 0; i < 1024; i += 4) {
+    ctx.fillRect(0, i, 1024, 1.8);
   }
 
-  // Intramuscular Wagyu/Prime marbling veins (soft cream fat ribbons)
-  ctx.strokeStyle = 'rgba(255, 235, 220, 0.55)';
-  ctx.lineWidth = 3;
+  // Wagyu intramuscular fat marbling veins (tender cream fat ribbons)
+  ctx.strokeStyle = 'rgba(255, 240, 230, 0.72)';
+  ctx.lineWidth = 4;
   ctx.lineCap = 'round';
-  for (let i = 0; i < 45; i++) {
-    let curX = Math.random() * 512;
-    let curY = Math.random() * 512;
+  for (let i = 0; i < 70; i++) {
+    let curX = Math.random() * 1024;
+    let curY = Math.random() * 1024;
     ctx.beginPath();
     ctx.moveTo(curX, curY);
-    for (let s = 0; s < 5; s++) {
-      curX += (Math.random() - 0.5) * 40;
-      curY += (Math.random() - 0.5) * 40;
+    for (let s = 0; s < 6; s++) {
+      curX += (Math.random() - 0.5) * 60;
+      curY += (Math.random() - 0.5) * 60;
       ctx.lineTo(curX, curY);
     }
     ctx.stroke();
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  return texture;
+  return new THREE.CanvasTexture(canvas);
 }
 
 /**
- * Orange Peel / Rind Texture (Vibrant orange with microscopic oil pores)
+ * Photorealistic Orange Peel / Rind Texture (Vibrant Valencia citrus with micro-dimpled oil pores)
  */
 export function createOrangePeelTextures() {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#EF752B';
-  ctx.fillRect(0, 0, 512, 512);
+  // Sun-ripened citrus gradation
+  const grad = ctx.createRadialGradient(512, 512, 100, 512, 512, 650);
+  grad.addColorStop(0, '#FFA028');
+  grad.addColorStop(0.5, '#F37409');
+  grad.addColorStop(1, '#D95000');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 1024);
 
-  // Subtle tonal citrus variations
-  for (let i = 0; i < 120; i++) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
-    const r = Math.random() * 40 + 10;
-    const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
-    grad.addColorStop(0, 'rgba(245, 140, 50, 0.35)');
-    grad.addColorStop(1, 'rgba(217, 78, 22, 0)');
-    ctx.fillStyle = grad;
+  // Epidermal oil gland dimples
+  for (let i = 0; i < 9000; i++) {
+    const x = Math.random() * 1024;
+    const y = Math.random() * 1024;
+    const r = Math.random() * 2.2 + 0.6;
+    ctx.fillStyle = 'rgba(195, 50, 0, 0.35)';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Pores (dimples)
-  for (let i = 0; i < 6000; i++) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
-    const r = Math.random() * 1.5 + 0.4;
-    ctx.fillStyle = 'rgba(180, 50, 10, 0.4)';
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Bump map for pores
+  // Micro normal bump map
   const bumpCanvas = document.createElement('canvas');
-  bumpCanvas.width = 256;
-  bumpCanvas.height = 256;
+  bumpCanvas.width = 512;
+  bumpCanvas.height = 512;
   const bCtx = bumpCanvas.getContext('2d');
   bCtx.fillStyle = '#808080';
-  bCtx.fillRect(0, 0, 256, 256);
+  bCtx.fillRect(0, 0, 512, 512);
 
-  for (let i = 0; i < 3000; i++) {
-    const x = Math.random() * 256;
-    const y = Math.random() * 256;
-    const r = Math.random() * 1.5 + 0.5;
-    bCtx.fillStyle = '#303030';
+  for (let i = 0; i < 4500; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const r = Math.random() * 1.8 + 0.5;
+    bCtx.fillStyle = '#323232';
     bCtx.beginPath();
     bCtx.arc(x, y, r, 0, Math.PI * 2);
     bCtx.fill();
@@ -260,38 +249,38 @@ export function createOrangePeelTextures() {
 }
 
 /**
- * Orange Slice Cross-Section Texture (Star segments, translucent vesicles, pith)
+ * Photorealistic Orange Slice Cross-Section Texture (Radiant carpels, translucent juice vesicles, membrane)
  */
 export function createOrangeSliceTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
+  canvas.width = 2048;
+  canvas.height = 2048;
   const ctx = canvas.getContext('2d');
-  const cx = 512;
-  const cy = 512;
+  const cx = 1024;
+  const cy = 1024;
 
   // Outer orange rind ring
-  ctx.fillStyle = '#EE7228';
+  ctx.fillStyle = '#F4730A';
   ctx.beginPath();
-  ctx.arc(cx, cy, 510, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 1020, 0, Math.PI * 2);
   ctx.fill();
 
-  // White albedo (pith) layer
-  ctx.fillStyle = '#F8F2E4';
+  // Clean white albedo (pith) layer
+  ctx.fillStyle = '#FFF8EE';
   ctx.beginPath();
-  ctx.arc(cx, cy, 475, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 950, 0, Math.PI * 2);
   ctx.fill();
 
-  // Inner pulp backing
-  ctx.fillStyle = '#E65E14';
+  // Inner pulp bed
+  ctx.fillStyle = '#E86000';
   ctx.beginPath();
-  ctx.arc(cx, cy, 440, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 880, 0, Math.PI * 2);
   ctx.fill();
 
-  // Segments (typically 10-11 carpels in an orange)
+  // 10 Segments (carpels)
   const segments = 10;
   const angleStep = (Math.PI * 2) / segments;
-  const gap = 0.08; // gap between segments for membrane
+  const gap = 0.07;
 
   for (let i = 0; i < segments; i++) {
     const startA = i * angleStep + gap / 2;
@@ -299,90 +288,89 @@ export function createOrangeSliceTexture() {
 
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(startA) * 35, cy + Math.sin(startA) * 35);
-    ctx.arc(cx, cy, 435, startA, endA);
-    ctx.lineTo(cx + Math.cos(endA) * 35, cy + Math.sin(endA) * 35);
+    ctx.moveTo(cx + Math.cos(startA) * 70, cy + Math.sin(startA) * 70);
+    ctx.arc(cx, cy, 870, startA, endA);
+    ctx.lineTo(cx + Math.cos(endA) * 70, cy + Math.sin(endA) * 70);
     ctx.closePath();
 
-    // Segment gradient: brighter juice center, translucent edges
-    const grad = ctx.createRadialGradient(cx, cy, 100, cx, cy, 430);
-    grad.addColorStop(0, '#FFA834');
-    grad.addColorStop(0.7, '#FF7A18');
-    grad.addColorStop(1, '#E25405');
+    // Radiant citrus gradient: golden juicy core to vibrant orange edge
+    const grad = ctx.createRadialGradient(cx, cy, 160, cx, cy, 870);
+    grad.addColorStop(0, '#FFC042');
+    grad.addColorStop(0.65, '#FF8518');
+    grad.addColorStop(1, '#E65600');
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Vesicles / Juice sacs inside each segment
+    // Vesicles / Juice sacs (micro tear-drop pulp follicles)
     ctx.clip();
-    for (let v = 0; v < 350; v++) {
-      const dist = 50 + Math.random() * 370;
+    for (let v = 0; v < 550; v++) {
+      const dist = 100 + Math.random() * 740;
       const a = startA + Math.random() * (endA - startA);
       const vx = cx + Math.cos(a) * dist;
       const vy = cy + Math.sin(a) * dist;
-      const vr = Math.random() * 4 + 1.5;
+      const vr = Math.random() * 6.5 + 2.5;
 
-      ctx.fillStyle = Math.random() > 0.4 ? 'rgba(255, 210, 120, 0.65)' : 'rgba(255, 120, 20, 0.4)';
+      ctx.fillStyle = Math.random() > 0.45 ? 'rgba(255, 235, 165, 0.85)' : 'rgba(255, 145, 35, 0.55)';
       ctx.beginPath();
-      ctx.ellipse(vx, vy, vr * 2.2, vr, a + Math.PI / 2, 0, Math.PI * 2);
+      ctx.ellipse(vx, vy, vr * 2.4, vr, a + Math.PI / 2, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
   }
 
-  // Center white star / core pith
-  ctx.fillStyle = '#FAF5E9';
+  // Central white core pith star
+  ctx.fillStyle = '#FFF8EE';
   ctx.beginPath();
-  ctx.arc(cx, cy, 38, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 76, 0, Math.PI * 2);
   ctx.fill();
 
-  // Star points connecting segments to center
-  ctx.strokeStyle = '#FAF5E9';
-  ctx.lineWidth = 14;
+  // White membrane radial lines connecting carpels
+  ctx.strokeStyle = '#FFF8EE';
+  ctx.lineWidth = 26;
   ctx.lineCap = 'round';
   for (let i = 0; i < segments; i++) {
     const a = i * angleStep;
     ctx.beginPath();
     ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(a) * 445, cy + Math.sin(a) * 445);
+    ctx.lineTo(cx + Math.cos(a) * 890, cy + Math.sin(a) * 890);
     ctx.stroke();
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  return texture;
+  return new THREE.CanvasTexture(canvas);
 }
 
 /**
- * Ceramic Fine Speckle Glaze Texture for Luxury Plate
+ * Ceramic Fine Speckle Glaze Texture
  */
 export function createCeramicTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#F4EFEA';
-  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillStyle = '#FAF7F2';
+  ctx.fillRect(0, 0, 1024, 1024);
 
-  // Subtle artisanal warm grey clay swirls
-  for (let i = 0; i < 40; i++) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
-    const r = Math.random() * 120 + 40;
+  // Kiln clay swirls
+  for (let i = 0; i < 30; i++) {
+    const x = Math.random() * 1024;
+    const y = Math.random() * 1024;
+    const r = Math.random() * 250 + 80;
     const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
-    grad.addColorStop(0, 'rgba(215, 205, 195, 0.12)');
-    grad.addColorStop(1, 'rgba(244, 239, 234, 0)');
+    grad.addColorStop(0, 'rgba(220, 210, 200, 0.08)');
+    grad.addColorStop(1, 'rgba(250, 247, 242, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Artisan kiln specks
-  for (let i = 0; i < 1800; i++) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
+  // Micro kiln specks
+  for (let i = 0; i < 1500; i++) {
+    const x = Math.random() * 1024;
+    const y = Math.random() * 1024;
     const r = Math.random() * 1.2 + 0.3;
-    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(70, 60, 55, 0.45)' : 'rgba(180, 150, 130, 0.35)';
+    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(75, 65, 60, 0.3)' : 'rgba(180, 150, 130, 0.22)';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
