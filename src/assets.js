@@ -59,8 +59,8 @@ export function buildSceneAssets() {
   cutleryGroup.position.set(0, 0.05, 0);
   tablewareGroup.add(cutleryGroup);
 
-  // Position the plate on the left side of the scene
-  tablewareGroup.position.set(-2.6, -0.4, -0.3);
+  // Position the plate on the left side of the scene, lower down
+  tablewareGroup.position.set(-2.6, -1.15, -0.3);
   tablewareGroup.scale.set(0.88, 0.88, 0.88);
   assetsGroup.add(tablewareGroup);
 
@@ -157,9 +157,9 @@ export function buildSceneAssets() {
   glazeMesh.rotation.x = -0.1;
   steakGroup.add(glazeMesh);
 
-  // Steak resting naturally on the plate
-  steakGroup.position.set(-2.6, 0.05, -0.3);
-  steakGroup.rotation.set(0.18, -0.15, 0.08);
+  // Steak resting flat on the plate (rotated -Math.PI/2 on X so it lies horizontally)
+  steakGroup.position.set(-2.6, -0.65, -0.3);
+  steakGroup.rotation.set(-1.35, -0.15, 0.2);
   steakGroup.scale.set(0.85, 0.85, 0.85);
   assetsGroup.add(steakGroup);
 

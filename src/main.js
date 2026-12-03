@@ -242,7 +242,7 @@ class Experience {
         trigger: '#hero',
         start: 'top top',
         end: 'bottom top',
-        scrub: 1.2
+        scrub: 1.8
       }
     });
 
@@ -252,57 +252,57 @@ class Experience {
         x: 0.2,
         y: 0.8,
         z: 6.2,
-        ease: 'none'
+        ease: 'power1.inOut'
       }, 0)
       .to(this.cameraTarget, {
         x: 0.0,
         y: 0.2,
         z: 0.0,
-        ease: 'none'
+        ease: 'power1.inOut'
       }, 0)
-      // ORANGE JUICE GLASS: Dramatic cinematic rotation revealing crystal refractions & liquid depths
+      // ORANGE JUICE GLASS: Smoothly glides forward-right and rotates
       .to(this.assets.juiceGlassGroup.rotation, {
-        y: Math.PI * 1.6,
-        x: 0.15,
-        z: -0.05,
-        ease: 'none'
+        y: Math.PI * 1.4,
+        x: 0.12,
+        z: -0.04,
+        ease: 'power1.inOut'
       }, 0)
       .to(this.assets.juiceGlassGroup.position, {
-        x: 1.2,
-        y: -0.3,
-        z: 0.6,
-        ease: 'none'
+        x: 1.5,
+        y: -0.4,
+        z: 0.8,
+        ease: 'power1.inOut'
       }, 0)
-      // Steak & Plate gently drift back into artistic depth together
+      // Steak & Plate gently drift back-left together in sync (no clipping)
       .to(this.assets.steakGroup.position, {
-        x: -3.4,
-        y: 0.2,
-        z: -1.8,
-        ease: 'none'
+        x: -3.6,
+        y: -0.5,
+        z: -2.2,
+        ease: 'power1.inOut'
       }, 0)
       .to(this.assets.tablewareGroup.position, {
-        x: -3.4,
-        y: -0.3,
-        z: -1.8,
-        ease: 'none'
+        x: -3.6,
+        y: -1.0,
+        z: -2.2,
+        ease: 'power1.inOut'
       }, 0)
       .to(this.assets.steakGroup.rotation, {
-        x: 0.4,
-        y: 0.2,
-        z: 0.05,
-        ease: 'none'
+        x: -1.25,
+        y: 0.1,
+        z: 0.15,
+        ease: 'power1.inOut'
       }, 0)
-      // Floating orange slices swoop around cleanly
+      // Floating orange slices swoop around cleanly in outer lane
       .to(this.assets.orangeSlicesGroup.children[0].position, {
-        x: 3.2,
-        y: 1.2,
-        z: 1.0,
-        ease: 'none'
+        x: 3.6,
+        y: 1.4,
+        z: 0.6,
+        ease: 'power1.inOut'
       }, 0)
       .to('#heroCenterBrand', {
         opacity: 0,
         y: -30,
-        ease: 'none'
+        ease: 'power1.inOut'
       }, 0);
 
     // -----------------------------------------------------------------------
@@ -314,23 +314,23 @@ class Experience {
         trigger: '#citrus',
         start: 'top 80%',
         end: 'bottom 40%',
-        scrub: 1.2
+        scrub: 1.8
       }
     });
 
     tlCitrus
       // Move camera towards glass
-      .to(this.camera.position, { x: 2.2, y: 1.6, z: 4.8, ease: 'none' }, 0)
-      .to(this.cameraTarget, { x: 3.0, y: 1.4, z: 0, ease: 'none' }, 0)
-      // Steak recedes into depth
-      .to(this.assets.steakGroup.position, { x: -3.8, y: -0.6, z: -3.5, ease: 'none' }, 0)
-      .to(this.assets.steakGroup.rotation, { y: 0.6, z: 0.2, ease: 'none' }, 0)
-      // Glass rotates smoothly to show refraction & floating droplets expand
-      .to(this.assets.juiceGlassGroup.rotation, { y: Math.PI * 1.3, ease: 'none' }, 0)
-      .to(this.assets.juiceGlassGroup.position, { x: 2.5, y: -0.2, z: 0.8, ease: 'none' }, 0)
-      // Orange slices sweep across scene
-      .to(this.assets.orangeSlicesGroup.children[0].position, { x: -1.2, y: 1.2, z: 3.0, ease: 'none' }, 0)
-      .to(this.assets.orangeSlicesGroup.children[1].position, { x: 1.8, y: -1.0, z: 2.5, ease: 'none' }, 0);
+      .to(this.camera.position, { x: 2.2, y: 1.6, z: 4.8, ease: 'power1.inOut' }, 0)
+      .to(this.cameraTarget, { x: 2.8, y: 1.1, z: 0.4, ease: 'power1.inOut' }, 0)
+      // Steak & Plate recede smoothly into deep background together
+      .to(this.assets.steakGroup.position, { x: -4.2, y: -0.6, z: -3.8, ease: 'power1.inOut' }, 0)
+      .to(this.assets.tablewareGroup.position, { x: -4.2, y: -1.1, z: -3.8, ease: 'power1.inOut' }, 0)
+      // Glass rotates smoothly in foreground
+      .to(this.assets.juiceGlassGroup.rotation, { y: Math.PI * 2.2, ease: 'power1.inOut' }, 0)
+      .to(this.assets.juiceGlassGroup.position, { x: 2.6, y: -0.3, z: 0.8, ease: 'power1.inOut' }, 0)
+      // Orange slices orbit in outer lanes without intersecting glass
+      .to(this.assets.orangeSlicesGroup.children[0].position, { x: 4.4, y: 1.4, z: -0.4, ease: 'power1.inOut' }, 0)
+      .to(this.assets.orangeSlicesGroup.children[1].position, { x: -3.6, y: 1.6, z: -1.2, ease: 'power1.inOut' }, 0);
 
     // Staggered reveal for Citrus Fact Cards
     gsap.utils.toArray('.fact-card').forEach((card, i) => {
@@ -357,23 +357,24 @@ class Experience {
         trigger: '#steak',
         start: 'top 80%',
         end: 'bottom 40%',
-        scrub: 1.2
+        scrub: 1.8
       }
     });
 
     tlSteak
       // Center camera right in front of the sizzling steak
-      .to(this.camera.position, { x: 0, y: 0.6, z: 3.8, ease: 'none' }, 0)
-      .to(this.cameraTarget, { x: 0, y: 0.1, z: 0, ease: 'none' }, 0)
-      // Steak enlarges & tilts to show grilled cross-hatch crust and juicy medium-rare cut
-      .to(this.assets.steakGroup.position, { x: 0, y: 0.1, z: 0.5, ease: 'none' }, 0)
-      .to(this.assets.steakGroup.rotation, { x: 0.45, y: -0.3, z: -0.05, ease: 'none' }, 0)
-      .to(this.assets.steakGroup.scale, { x: 1.35, y: 1.35, z: 1.35, ease: 'none' }, 0)
-      // Glass moves comfortably into background
-      .to(this.assets.juiceGlassGroup.position, { x: 5.2, y: 1.0, z: -3.0, ease: 'none' }, 0)
+      .to(this.camera.position, { x: 0, y: 1.2, z: 4.0, ease: 'power1.inOut' }, 0)
+      .to(this.cameraTarget, { x: 0, y: 0.1, z: 0.4, ease: 'power1.inOut' }, 0)
+      // Steak & Plate glide to center together, steak tilts slightly to show sear
+      .to(this.assets.steakGroup.position, { x: 0, y: 0.05, z: 0.5, ease: 'power1.inOut' }, 0)
+      .to(this.assets.tablewareGroup.position, { x: 0, y: -0.55, z: 0.5, ease: 'power1.inOut' }, 0)
+      .to(this.assets.steakGroup.rotation, { x: -0.95, y: -0.25, z: 0.1, ease: 'power1.inOut' }, 0)
+      .to(this.assets.steakGroup.scale, { x: 1.15, y: 1.15, z: 1.15, ease: 'power1.inOut' }, 0)
+      // Glass moves smoothly into right background
+      .to(this.assets.juiceGlassGroup.position, { x: 4.8, y: 0.6, z: -3.2, ease: 'power1.inOut' }, 0)
       // Rosemary sprig snuggles onto the steak
-      .to(this.assets.rosemaryGroup.position, { x: -0.5, y: 0.65, z: 0.9, ease: 'none' }, 0)
-      .to(this.assets.rosemaryGroup.rotation, { x: 0.2, y: -0.3, z: 0.4, ease: 'none' }, 0);
+      .to(this.assets.rosemaryGroup.position, { x: -0.5, y: 0.45, z: 0.9, ease: 'power1.inOut' }, 0)
+      .to(this.assets.rosemaryGroup.rotation, { x: 0.2, y: -0.3, z: 0.4, ease: 'power1.inOut' }, 0);
 
     // Orbital Nutrient tags reveal as steak rotates
     const tags = ['#tagProtein', '#tagIron', '#tagB12', '#tagZinc'];
@@ -428,7 +429,7 @@ class Experience {
       .to(this.camera.position, { x: 0, y: 2.2, z: 6.8, ease: 'none' }, 0)
       .to(this.cameraTarget, { x: 0, y: 0.2, z: 0, ease: 'none' }, 0)
       // Plate & Cutlery slide into position under steak
-      .to(this.assets.tablewareGroup.position, { x: -1.4, y: -0.4, z: 0, ease: 'none' }, 0)
+      .to(this.assets.tablewareGroup.position, { x: -1.4, y: -0.95, z: 0, ease: 'none' }, 0)
       // Steak rests elegantly upon the ceramic plate
       .to(this.assets.steakGroup.scale, { x: 0.85, y: 0.85, z: 0.85, ease: 'none' }, 0)
       .to(this.assets.steakGroup.position, { x: -1.4, y: 0.2, z: 0, ease: 'none' }, 0)
